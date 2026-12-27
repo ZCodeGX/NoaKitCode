@@ -1,0 +1,68 @@
+{
+  "name": "noa-color",
+  "displayName": "Noa 1: Color y tema",
+  "description": "Coloreado de .noa y .nc y temas Noa oscuro y claro.",
+  "version": "0.2.0",
+  "publisher": "noa-lang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "noa",
+        "aliases": [
+          "Noa",
+          "noa"
+        ],
+        "extensions": [
+          ".noa"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "nc",
+        "aliases": [
+          "Noa Core",
+          "nc"
+        ],
+        "extensions": [
+          ".nc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "noa",
+        "scopeName": "source.noa",
+        "path": "./syntaxes/noa.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.noa.embedded": "noa"
+        }
+      },
+      {
+        "language": "nc",
+        "scopeName": "source.nc",
+        "path": "./syntaxes/nc.tmLanguage.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Noa Oscuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/noa-oscuro.json"
+      },
+      {
+        "label": "Noa Claro",
+        "uiTheme": "vs",
+        "path": "./themes/noa-claro.json"
+      }
+    ]
+  }
+}

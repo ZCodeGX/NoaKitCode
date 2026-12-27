@@ -1,0 +1,4 @@
+extern "C" fn noa_dict_has(dict: string, key: string) -> i64;
+pub fn dict_has(dict: string, key: string) -> bool {
+    return noa_dict_has(dict, key) != 0;
+}

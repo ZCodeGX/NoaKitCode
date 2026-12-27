@@ -1,0 +1,135 @@
+{
+  "main": {
+    "prefix": "main",
+    "body": [
+      "import Lib::print;",
+      "",
+      "fn main() {",
+      "\t${0:print(\"Hola\\\\n\");}",
+      "}"
+    ],
+    "description": "Programa principal"
+  },
+  "fn": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:nombre}(${2}) -> ${3:i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Función con retorno"
+  },
+  "proc": {
+    "prefix": "fnv",
+    "body": [
+      "fn ${1:nombre}(${2}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Función sin retorno"
+  },
+  "pubfn": {
+    "prefix": "pubfn",
+    "body": [
+      "pub fn ${1:nombre}(${2}) -> ${3:i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Función pública"
+  },
+  "var": {
+    "prefix": "var",
+    "body": "var ${1:nombre}: ${2:i64} = ${3:0};",
+    "description": "Variable"
+  },
+  "varm": {
+    "prefix": "varm",
+    "body": "var mut ${1:nombre}: ${2:i64} = ${3:0};",
+    "description": "Variable mutable"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condicion} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "if"
+  },
+  "ife": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:condicion} {",
+      "\t$2",
+      "} else {",
+      "\t$0",
+      "}"
+    ],
+    "description": "if / else"
+  },
+  "elif": {
+    "prefix": "elif",
+    "body": [
+      "elif ${1:condicion} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "elif"
+  },
+  "while": {
+    "prefix": "while",
+    "body": [
+      "var mut ${1:i}: i64 = 0;",
+      "while ${1:i} < ${2:10} {",
+      "\t$0",
+      "\t${1:i} = ${1:i} + 1;",
+      "}"
+    ],
+    "description": "Bucle while con contador"
+  },
+  "for": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} in ${2:0}..${3:10} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "for sobre un rango"
+  },
+  "match": {
+    "prefix": "match",
+    "body": [
+      "match ${1:valor} {",
+      "\t${2:Enum::Variante} => ${3:expresion},",
+      "\t_ => ${0:expresion}",
+      "}"
+    ],
+    "description": "match"
+  },
+  "struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Nombre} {",
+      "\t${2:campo}: ${3:i64},",
+      "}"
+    ],
+    "description": "struct"
+  },
+  "enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Nombre} { ${2:A}, ${3:B} }"
+    ],
+    "description": "enum"
+  },
+  "req": {
+    "prefix": "req",
+    "body": "req ${1:b != 0};",
+    "description": "Precondición"
+  },
+  "externc": {
+    "prefix": "externc",
+    "body": "extern \"C\" fn ${1:nombre}(${2}) -> ${3:i64};",
+    "description": "Función C"
+  }
+}

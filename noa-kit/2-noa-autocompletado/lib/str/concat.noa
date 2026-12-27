@@ -1,0 +1,21 @@
+extern "C" fn malloc(size: i64) -> string;
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+extern "C" fn noa_str_set(text: string, index: i64, value: i32);
+pub fn concat(left: string, right: string) -> string {
+    var left_size: i64 = strlen(left);
+    var right_size: i64 = strlen(right);
+    var out: string = malloc(left_size + right_size + 1);
+    var mut i: i64 = 0;
+    while i < left_size {
+        noa_str_set(out, i, noa_str_byte(left, i));
+        i = i + 1;
+    }
+    var mut j: i64 = 0;
+    while j < right_size {
+        noa_str_set(out, left_size + j, noa_str_byte(right, j));
+        j = j + 1;
+    }
+    noa_str_set(out, left_size + right_size, 0);
+    return out;
+}

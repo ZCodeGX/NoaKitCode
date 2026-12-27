@@ -1,0 +1,4 @@
+extern "C" fn noa_math_sin(x: float) -> float;
+pub fn sin(x: float) -> float {
+    return noa_math_sin(x);
+}

@@ -1,0 +1,4 @@
+extern "C" fn noa_dict_remove(dict: string, key: string);
+pub fn dict_remove(dict: string, key: string) {
+    noa_dict_remove(dict, key);
+}

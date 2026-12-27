@@ -1,0 +1,30 @@
+import Lib::list::list_new;
+import Lib::list::list_push;
+import Lib::list::list_get;
+import Lib::list::list_set;
+import Lib::list::list_size;
+import Lib::list::list_destroy;
+
+pub fn new() -> string {
+    return list_new();
+}
+
+pub fn push(bmut list: string, item: string) {
+    list_push(list, item);
+}
+
+pub fn get(borrow list: string, index: i64) -> string {
+    return list_get(list, index);
+}
+
+pub fn set(bmut list: string, index: i64, item: string) {
+    list_set(list, index, item);
+}
+
+pub fn size(borrow list: string) -> i64 {
+    return list_size(list);
+}
+
+pub fn destroy(own list: string) {
+    list_destroy(list);
+}

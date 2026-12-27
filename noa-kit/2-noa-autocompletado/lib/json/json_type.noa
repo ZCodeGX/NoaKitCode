@@ -1,0 +1,4 @@
+extern "C" fn noa_json_type(node: string) -> i64;
+pub fn json_type(node: string) -> i64 {
+    return noa_json_type(node);
+}

@@ -1,0 +1,4 @@
+extern "C" fn noa_json_parse(text: string) -> string;
+pub fn json_parse(text: string) -> string {
+    return noa_json_parse(text);
+}

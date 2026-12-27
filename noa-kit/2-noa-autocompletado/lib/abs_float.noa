@@ -1,0 +1,7 @@
+pub fn abs(value: float) -> float {
+    if value < 0.0 {
+        return -value;
+    } else {
+        return value;
+    }
+}

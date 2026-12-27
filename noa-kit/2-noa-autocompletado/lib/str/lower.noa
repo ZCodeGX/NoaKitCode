@@ -1,0 +1,22 @@
+extern "C" fn malloc(size: i64) -> string;
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+extern "C" fn noa_str_set(text: string, index: i64, value: i32);
+pub fn lower(text: string) -> string {
+    var total: i64 = strlen(text);
+    var out: string = malloc(total + 1);
+    var mut i: i64 = 0;
+    while i < total {
+        var code: i64 = noa_str_byte(text, i) as i64;
+        var mut mapped: i64 = code;
+        if code >= 65 {
+            if code <= 90 {
+                mapped = code + 32;
+            }
+        }
+        noa_str_set(out, i, mapped as i32);
+        i = i + 1;
+    }
+    noa_str_set(out, total, 0);
+    return out;
+}

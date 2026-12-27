@@ -1,0 +1,4 @@
+extern "C" fn noa_list_set(bmut list: string, index: i64, item: string);
+pub fn list_set(bmut list: string, index: i64, item: string) {
+    noa_list_set(list, index, item);
+}

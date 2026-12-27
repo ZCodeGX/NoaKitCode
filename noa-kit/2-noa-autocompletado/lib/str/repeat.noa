@@ -1,0 +1,24 @@
+extern "C" fn malloc(size: i64) -> string;
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+extern "C" fn noa_str_set(text: string, index: i64, value: i32);
+pub fn repeat(text: string, times: i64) -> string {
+    var total: i64 = strlen(text);
+    if times <= 0 {
+        var empty: string = malloc(1);
+        noa_str_set(empty, 0, 0);
+        return empty;
+    }
+    var out: string = malloc(total * times + 1);
+    var mut i: i64 = 0;
+    while i < times {
+        var mut j: i64 = 0;
+        while j < total {
+            noa_str_set(out, i * total + j, noa_str_byte(text, j));
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    noa_str_set(out, total * times, 0);
+    return out;
+}

@@ -1,0 +1,4 @@
+extern "C" fn strtod(text: string, endptr: i64) -> float;
+pub fn Float(value: string) -> float {
+    return strtod(value, 0);
+}

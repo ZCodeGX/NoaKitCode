@@ -1,0 +1,4 @@
+extern "C" fn noa_math_sqrt(x: float) -> float;
+pub fn sqrt(x: float) -> float {
+    return noa_math_sqrt(x);
+}

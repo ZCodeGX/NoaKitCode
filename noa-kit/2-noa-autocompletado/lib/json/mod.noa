@@ -1,0 +1,50 @@
+import Lib::json::json_parse;
+import Lib::json::json_type;
+import Lib::json::json_size;
+import Lib::json::json_at;
+import Lib::json::json_field;
+import Lib::json::json_number;
+import Lib::json::json_bool;
+import Lib::json::json_string;
+import Lib::json::json_stringify;
+import Lib::json::json_free;
+
+pub fn parse(text: string) -> string {
+    return json_parse(text);
+}
+
+pub fn type_of(node: string) -> i64 {
+    return json_type(node);
+}
+
+pub fn size(node: string) -> i64 {
+    return json_size(node);
+}
+
+pub fn at(node: string, index: i64) -> string {
+    return json_at(node, index);
+}
+
+pub fn field(node: string, key: string) -> string {
+    return json_field(node, key);
+}
+
+pub fn number(node: string) -> float {
+    return json_number(node);
+}
+
+pub fn as_bool(node: string) -> bool {
+    return json_bool(node);
+}
+
+pub fn as_string(node: string) -> string {
+    return json_string(node);
+}
+
+pub fn stringify(node: string) -> string {
+    return json_stringify(node);
+}
+
+pub fn free(node: string) {
+    json_free(node);
+}

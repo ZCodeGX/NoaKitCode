@@ -1,0 +1,4 @@
+extern "C" fn noa_list_new() -> string;
+pub fn list_new() -> string {
+    return noa_list_new();
+}

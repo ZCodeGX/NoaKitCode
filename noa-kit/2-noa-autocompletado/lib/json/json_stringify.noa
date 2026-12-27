@@ -1,0 +1,4 @@
+extern "C" fn noa_json_stringify(node: string) -> string;
+pub fn json_stringify(node: string) -> string {
+    return noa_json_stringify(node);
+}

@@ -1,0 +1,6 @@
+import Lib::print;
+import Lib::io::read_line;
+pub fn input(prompt: string) -> string {
+    print(prompt);
+    return read_line();
+}

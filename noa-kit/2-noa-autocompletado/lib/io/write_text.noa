@@ -1,0 +1,4 @@
+extern "C" fn noa_io_write_text(path: string, content: string);
+pub fn write_text(path: string, content: string) {
+    noa_io_write_text(path, content);
+}

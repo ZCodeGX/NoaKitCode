@@ -1,0 +1,15 @@
+import Lib::len;
+import Lib::Str;
+import Lib::str::ord;
+import Lib::str::substr;
+import Lib::str::concat;
+import Lib::str::trim;
+import Lib::str::upper;
+import Lib::str::lower;
+import Lib::str::starts_with;
+import Lib::str::ends_with;
+import Lib::str::contains;
+import Lib::str::index_of;
+import Lib::str::replace;
+import Lib::str::repeat;
+import Lib::str::reverse;

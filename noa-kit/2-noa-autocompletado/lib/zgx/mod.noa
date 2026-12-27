@@ -1,0 +1,70 @@
+extern "C" fn noa_zgx_version() -> i64;
+extern "C" fn noa_zgx_window(title: string, width: i64, height: i64) -> string;
+extern "C" fn noa_zgx_label(window: string, text: string, x: i64, y: i64) -> i64;
+extern "C" fn noa_zgx_label_sized(window: string, text: string, x: i64, y: i64, font_size: i64) -> i64;
+extern "C" fn noa_zgx_set_label(window: string, id: i64, text: string) -> i64;
+extern "C" fn noa_zgx_hourglass(window: string, x: i64, y: i64, width: i64, height: i64) -> i64;
+extern "C" fn noa_zgx_set_hourglass(window: string, id: i64, remaining: i64, total: i64) -> i64;
+extern "C" fn noa_zgx_button(window: string, text: string, x: i64, y: i64, width: i64, height: i64) -> i64;
+extern "C" fn noa_zgx_poll(window: string) -> i64;
+extern "C" fn noa_zgx_render(window: string);
+extern "C" fn noa_zgx_is_open(window: string) -> bool;
+extern "C" fn noa_zgx_set_title(window: string, title: string);
+extern "C" fn noa_zgx_close(window: string);
+extern "C" fn noa_zgx_last_error() -> string;
+
+pub fn version() -> i64 {
+    return noa_zgx_version();
+}
+
+pub fn window(title: string, width: i64, height: i64) -> string {
+    return noa_zgx_window(title, width, height);
+}
+
+pub fn label(window: string, text: string, x: i64, y: i64) -> i64 {
+    return noa_zgx_label(window, text, x, y);
+}
+
+pub fn label_sized(window: string, text: string, x: i64, y: i64, font_size: i64) -> i64 {
+    return noa_zgx_label_sized(window, text, x, y, font_size);
+}
+
+pub fn set_label(window: string, id: i64, text: string) -> i64 {
+    return noa_zgx_set_label(window, id, text);
+}
+
+pub fn hourglass(window: string, x: i64, y: i64, width: i64, height: i64) -> i64 {
+    return noa_zgx_hourglass(window, x, y, width, height);
+}
+
+pub fn set_hourglass(window: string, id: i64, remaining: i64, total: i64) -> i64 {
+    return noa_zgx_set_hourglass(window, id, remaining, total);
+}
+
+pub fn button(window: string, text: string, x: i64, y: i64, width: i64, height: i64) -> i64 {
+    return noa_zgx_button(window, text, x, y, width, height);
+}
+
+pub fn poll(window: string) -> i64 {
+    return noa_zgx_poll(window);
+}
+
+pub fn render(window: string) {
+    noa_zgx_render(window);
+}
+
+pub fn is_open(window: string) -> bool {
+    return noa_zgx_is_open(window);
+}
+
+pub fn set_title(window: string, title: string) {
+    noa_zgx_set_title(window, title);
+}
+
+pub fn close(window: string) {
+    noa_zgx_close(window);
+}
+
+pub fn last_error() -> string {
+    return noa_zgx_last_error();
+}

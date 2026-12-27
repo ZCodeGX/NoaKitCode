@@ -1,0 +1,7 @@
+pub fn max(left: i64, right: i64) -> i64 {
+    if left > right {
+        return left;
+    } else {
+        return right;
+    }
+}

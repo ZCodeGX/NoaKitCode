@@ -1,0 +1,4 @@
+extern "C" fn noa_dict_get(dict: string, key: string) -> string;
+pub fn dict_get(dict: string, key: string) -> string {
+    return noa_dict_get(dict, key);
+}

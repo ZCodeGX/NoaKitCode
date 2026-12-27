@@ -1,0 +1,4 @@
+extern "C" fn noa_list_destroy(own list: string);
+pub fn list_destroy(own list: string) {
+    noa_list_destroy(list);
+}

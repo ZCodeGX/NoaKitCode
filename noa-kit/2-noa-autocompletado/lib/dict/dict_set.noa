@@ -1,0 +1,4 @@
+extern "C" fn noa_dict_set(dict: string, key: string, value: string);
+pub fn dict_set(dict: string, key: string, value: string) {
+    noa_dict_set(dict, key, value);
+}

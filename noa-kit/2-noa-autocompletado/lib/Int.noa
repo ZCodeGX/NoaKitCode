@@ -1,0 +1,4 @@
+extern "C" fn strtoll(text: string, endptr: i64, base: i32) -> i64;
+pub fn Int(value: string) -> i64 {
+    return strtoll(value, 0, 10);
+}

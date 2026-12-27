@@ -1,0 +1,7 @@
+pub fn Str(value: bool) -> string {
+    if value {
+        return "true";
+    } else {
+        return "false";
+    }
+}

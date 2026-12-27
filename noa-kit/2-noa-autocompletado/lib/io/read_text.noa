@@ -1,0 +1,4 @@
+extern "C" fn noa_io_read_text(path: string) -> string;
+pub fn read_text(path: string) -> string {
+    return noa_io_read_text(path);
+}

@@ -1,0 +1,4 @@
+extern "C" fn noa_json_number(node: string) -> float;
+pub fn json_number(node: string) -> float {
+    return noa_json_number(node);
+}

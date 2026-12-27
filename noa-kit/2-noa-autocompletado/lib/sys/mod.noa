@@ -1,0 +1,67 @@
+extern "C" fn noa_sys_exit(code: i64);
+extern "C" fn noa_sys_pid() -> i64;
+extern "C" fn noa_sys_getenv(name: string) -> string;
+extern "C" fn noa_sys_setenv(name: string, value: string);
+extern "C" fn noa_sys_unsetenv(name: string);
+extern "C" fn noa_sys_argc() -> i64;
+extern "C" fn noa_sys_arg(index: i64) -> string;
+extern "C" fn noa_sys_cwd() -> string;
+extern "C" fn noa_sys_chdir(path: string) -> i32;
+extern "C" fn noa_sys_hostname() -> string;
+extern "C" fn noa_sys_os() -> string;
+extern "C" fn noa_sys_cmd(cmd: string) -> i64;
+extern "C" fn noa_sys_mkdir(path: string) -> i32;
+extern "C" fn noa_sys_rm(path: string) -> i32;
+extern "C" fn noa_sys_exists(path: string) -> i32;
+extern "C" fn noa_sys_is_dir(path: string) -> i32;  
+
+
+
+pub fn arg(index: i64) -> string {
+    return noa_sys_arg(index);
+}
+pub fn argc() -> i64 {
+    return noa_sys_argc();
+}
+pub fn chdir(path: string) {
+    noa_sys_chdir(path);
+}
+pub fn cmd(command: string) -> i64 {
+    return noa_sys_cmd(command);
+}
+pub fn cwd() -> string {
+    return noa_sys_cwd();
+}
+pub fn exists(path: string) -> bool {
+    return noa_sys_exists(path) != 0;
+}
+pub fn exit(code: i64) {
+    noa_sys_exit(code);
+}
+pub fn getenv(name: string) -> string {
+    return noa_sys_getenv(name);
+}
+pub fn hostname() -> string {
+    return noa_sys_hostname();
+}
+pub fn is_dir(path: string) -> bool {
+    return noa_sys_is_dir(path) != 0;
+}
+pub fn mkdir(path: string) {
+    noa_sys_mkdir(path);
+}
+pub fn os() -> string {
+    return noa_sys_os();
+}
+pub fn pid() -> i64 {
+    return noa_sys_pid();
+}
+pub fn rm(path: string) {
+    noa_sys_rm(path);
+}
+pub fn setenv(name: string, value: string) {
+    noa_sys_setenv(name, value);
+}
+pub fn unsetenv(name: string) {
+    noa_sys_unsetenv(name);
+}

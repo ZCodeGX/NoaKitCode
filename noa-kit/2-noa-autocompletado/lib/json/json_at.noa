@@ -1,0 +1,4 @@
+extern "C" fn noa_json_at(node: string, index: i64) -> string;
+pub fn json_at(node: string, index: i64) -> string {
+    return noa_json_at(node, index);
+}

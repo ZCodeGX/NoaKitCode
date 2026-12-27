@@ -1,0 +1,7 @@
+extern "C" fn malloc(size: i64) -> string;
+extern "C" fn snprintf(buffer: string, size: i64, format: string, ...) -> i32;
+pub fn Str(value: float) -> string {
+    var result: string = malloc(64);
+    snprintf(result, 64, "%g", value);
+    return result;
+}

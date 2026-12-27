@@ -1,0 +1,4 @@
+extern "C" fn strcmp(left: string, right: string) -> i32;
+pub fn Bool(value: string) -> bool {
+    return strcmp(value, "true") == 0;
+}

@@ -1,0 +1,194 @@
+diff --git a/src/commands/check.rs b/src/commands/check.rs
+new file mode 100644
+index 0000000..d3fcf6f
+--- /dev/null
++++ b/src/commands/check.rs
+@@ -0,0 +1,19 @@
++use crate::commands::common::{self, CliError};
++
++/// `noac check`: ejecuta las etapas de análisis sin generar binario.
++pub fn run(args: &[String]) -> Result<(), CliError> {
++    if args.is_empty() {
++        return Err(CliError::cli("uso: noac check <archivo.noa> [opciones]"));
++    }
++    let mut opts = match common::parse_build_like_args(args, false) {
++        Err(e) if e.message == "HELP" => {
++            crate::commands::print_help();
++            return Ok(());
++        }
++        other => other?,
++    };
++    opts.check_only = true;
++    common::build(&opts)?;
++    crate::errors::print_success("Sin errores");
++    Ok(())
++}
+diff --git a/src/commands/common.rs b/src/commands/common.rs
+index 85e11dc..3d7cadd 100644
+--- a/src/commands/common.rs
++++ b/src/commands/common.rs
+@@ -34,6 +34,8 @@ pub struct BuildOptions {
+     pub no_verify_nc: bool,
+     pub force: bool,
+     pub keep_temps: bool,
++    /// `noac check`: solo análisis, sin generar archivos ni llamar a clang.
++    pub check_only: bool,
+     pub link: Vec<PathBuf>,
+     pub link_lib: Vec<String>,
+     pub link_search: Vec<PathBuf>,
+@@ -243,6 +245,7 @@ pub fn parse_build_like_args(
+         no_verify_nc: no_verify_nc || cfg.no_verify_nc.unwrap_or(false),
+         force,
+         keep_temps: keep_temps || cfg.keep_temps.unwrap_or(false),
++        check_only: false,
+         link,
+         link_lib,
+         link_search,
+@@ -328,6 +331,14 @@ pub fn build(opts: &BuildOptions) -> Result<BuildArtifacts, CliError> {
+         print_force("programa vacío por parsing fallido; se generará salida mínima");
+     }
+ 
++    if opts.check_only {
++        return Ok(BuildArtifacts {
++            binary: PathBuf::new(),
++            nc_path: None,
++            ll_path: PathBuf::new(),
++        });
++    }
++
+     let stem = opts
+         .input
+         .file_stem()
+diff --git a/src/commands/mod.rs b/src/commands/mod.rs
+index a4693bf..36ec64f 100644
+--- a/src/commands/mod.rs
++++ b/src/commands/mod.rs
+@@ -1,4 +1,5 @@
+ pub mod build;
++pub mod check;
+ pub mod common;
+ pub mod run;
+ 
+@@ -13,6 +14,7 @@ pub fn dispatch(args: &[String]) -> Result<(), CliError> {
+     match args[0].as_str() {
+         "build" => build::run(&args[1..]),
+         "run" => run::run(&args[1..]),
++        "check" => check::run(&args[1..]),
+         "help" | "-h" | "--help" => {
+             print_help();
+             Ok(())
+@@ -54,6 +56,7 @@ pub fn print_help() {
+     println!("Uso:");
+     println!("  noac build <archivo.noa> [opciones]");
+     println!("  noac run <archivo.noa> [opciones] [-- args...]");
++    println!("  noac check <archivo.noa> [opciones]   (solo busca errores)");
+     println!("  noac <archivo.noa> [opciones]   (atajo de build)");
+     println!();
+     println!("Opciones:");
+diff --git a/src/lexer/lexer.rs b/src/lexer/lexer.rs
+index a8c1055..258c655 100644
+--- a/src/lexer/lexer.rs
++++ b/src/lexer/lexer.rs
+@@ -5,6 +5,9 @@ pub struct Lexer {
+     position: usize,
+     read_position: usize,
+     ch: char,
++    /// Línea y columna (desde 1) donde empieza el último token leído.
++    token_line: usize,
++    token_column: usize,
+ }
+ 
+ impl Lexer {
+@@ -14,6 +17,8 @@ impl Lexer {
+             position: 0,
+             read_position: 0,
+             ch: '\0',
++            token_line: 1,
++            token_column: 1,
+         };
+         lexer.read_char();
+         lexer
+@@ -37,8 +42,16 @@ impl Lexer {
+         }
+     }
+ 
++    /// Posición `(línea, columna)` del último token devuelto.
++    pub fn token_position(&self) -> (usize, usize) {
++        (self.token_line, self.token_column)
++    }
++
+     pub fn next_token(&mut self) -> Token {
+         self.skip_whitespace_and_comments();
++        let before = &self.input[..self.position.min(self.input.len())];
++        self.token_line = 1 + before.iter().filter(|&&c| c == '\n').count();
++        self.token_column = 1 + before.iter().rev().take_while(|&&c| c != '\n').count();
+ 
+         let tok = match self.ch {
+             // === UNIFICADO: maneja =, ==, => ===
+diff --git a/src/parser/parser.rs b/src/parser/parser.rs
+index afc3d54..69af93c 100644
+--- a/src/parser/parser.rs
++++ b/src/parser/parser.rs
+@@ -7,6 +7,8 @@ pub struct Parser {
+     lexer: Lexer,
+     current_token: Token,
+     peek_token: Token,
++    current_position: (usize, usize),
++    peek_position: (usize, usize),
+ }
+ 
+ impl Parser {
+@@ -15,6 +17,8 @@ impl Parser {
+             lexer,
+             current_token: Token::Eof,
+             peek_token: Token::Eof,
++            current_position: (1, 1),
++            peek_position: (1, 1),
+         };
+         parser.next_token();
+         parser.next_token();
+@@ -24,6 +28,8 @@ impl Parser {
+     fn next_token(&mut self) {
+         self.current_token = self.peek_token.clone();
+         self.peek_token = self.lexer.next_token();
++        self.current_position = self.peek_position;
++        self.peek_position = self.lexer.token_position();
+     }
+ 
+     fn expect(&mut self, expected: Token) -> Result<(), String> {
+@@ -46,7 +52,10 @@ impl Parser {
+                 self.next_token();
+                 continue;
+             }
+-            let item = self.parse_module_item()?;
++            let item = self.parse_module_item().map_err(|error| {
++                let (line, column) = self.current_position;
++                format!("{} (línea {}, columna {})", error, line, column)
++            })?;
+             items.push(item);
+         }
+ 
+diff --git a/tests/language.rs b/tests/language.rs
+index c9d1c44..0b0984a 100644
+--- a/tests/language.rs
++++ b/tests/language.rs
+@@ -936,3 +936,19 @@ fn zgx_import_supports_qualified_calls_and_links_native_backend() {
+         Some(0)
+     );
+ }
++
++#[test]
++fn check_reports_syntax_error_position_and_writes_nothing() {
++    let dir = std::env::temp_dir().join(format!("noa-check-{}", std::process::id()));
++    std::fs::create_dir_all(&dir).unwrap();
++    std::fs::write(dir.join("bad.noa"), "fn main() {\n    var x: i64 = 1\n    var y = 2;\n}\n").unwrap();
++    let output = std::process::Command::new(env!("CARGO_BIN_EXE_noac"))
++        .args(["check", "bad.noa"])
++        .current_dir(&dir)
++        .output()
++        .unwrap();
++    assert!(!output.status.success());
++    assert!(String::from_utf8_lossy(&output.stderr).contains("línea 3, columna 5"));
++    assert!(!dir.join("target").exists());
++    std::fs::remove_dir_all(&dir).unwrap();
++}

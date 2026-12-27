@@ -1,0 +1,4 @@
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+pub fn ord(text: string, index: i64) -> i64 {
+    return noa_str_byte(text, index) as i64;
+}

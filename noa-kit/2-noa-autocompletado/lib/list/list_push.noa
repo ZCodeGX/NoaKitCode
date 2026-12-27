@@ -1,0 +1,4 @@
+extern "C" fn noa_list_push(bmut list: string, item: string);
+pub fn list_push(bmut list: string, item: string) {
+    noa_list_push(list, item);
+}

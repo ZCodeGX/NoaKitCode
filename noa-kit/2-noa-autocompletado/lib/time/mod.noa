@@ -1,0 +1,20 @@
+//import Lib::time::now_ms;
+//import Lib::time::now_s;
+//import Lib::time::sleep_ms;
+
+extern "C" fn noa_time_now_ms() -> i64;
+extern "C" fn noa_time_now_s() -> i64;
+extern "C" fn noa_time_sleep_ms(ms: i64);
+
+
+pub fn NowSeconds() -> i64 {
+    return noa_time_now_s();
+}
+
+pub fn NowMs() -> i64 {
+    return noa_time_now_ms();
+}
+
+pub fn Sleep(ms: i64) {
+    noa_time_sleep_ms(ms);
+}

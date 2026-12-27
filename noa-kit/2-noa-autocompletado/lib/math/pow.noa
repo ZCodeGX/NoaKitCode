@@ -1,0 +1,4 @@
+extern "C" fn noa_math_pow(base: float, exp: float) -> float;
+pub fn pow(base: float, exp: float) -> float {
+    return noa_math_pow(base, exp);
+}

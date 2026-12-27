@@ -1,0 +1,3 @@
+pub fn Str(value: string) -> string {
+    return value;
+}

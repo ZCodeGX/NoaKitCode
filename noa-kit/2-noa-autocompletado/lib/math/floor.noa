@@ -1,0 +1,4 @@
+extern "C" fn noa_math_floor(x: float) -> float;
+pub fn floor(x: float) -> float {
+    return noa_math_floor(x);
+}

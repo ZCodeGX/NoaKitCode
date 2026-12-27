@@ -1,0 +1,27 @@
+extern "C" fn malloc(size: i64) -> string;
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+extern "C" fn noa_str_set(text: string, index: i64, value: i32);
+pub fn substr(text: string, start: i64, count: i64) -> string {
+    var total: i64 = strlen(text);
+    var mut begin: i64 = start;
+    if begin < 0 {
+        begin = 0;
+    }
+    var mut until: i64 = start + count;
+    if until > total {
+        until = total;
+    }
+    var mut size: i64 = until - begin;
+    if size < 0 {
+        size = 0;
+    }
+    var out: string = malloc(size + 1);
+    var mut i: i64 = 0;
+    while i < size {
+        noa_str_set(out, i, noa_str_byte(text, begin + i));
+        i = i + 1;
+    }
+    noa_str_set(out, size, 0);
+    return out;
+}

@@ -1,0 +1,4 @@
+extern "C" fn noa_dict_size(dict: string) -> i64;
+pub fn dict_size(dict: string) -> i64 {
+    return noa_dict_size(dict);
+}

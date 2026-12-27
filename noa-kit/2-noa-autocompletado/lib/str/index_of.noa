@@ -1,0 +1,32 @@
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+pub fn index_of(text: string, needle: string) -> i64 {
+    var total: i64 = strlen(text);
+    var size: i64 = strlen(needle);
+    if size == 0 {
+        return 0;
+    }
+    if size > total {
+        return -1;
+    }
+    var limit: i64 = total - size + 1;
+    var mut i: i64 = 0;
+    while i < limit {
+        var mut found: bool = true;
+        var mut j: i64 = 0;
+        while j < size {
+            var here: i64 = noa_str_byte(text, i + j) as i64;
+            var there: i64 = noa_str_byte(needle, j) as i64;
+            if here != there {
+                found = false;
+                break;
+            }
+            j = j + 1;
+        }
+        if found {
+            return i;
+        }
+        i = i + 1;
+    }
+    return -1;
+}

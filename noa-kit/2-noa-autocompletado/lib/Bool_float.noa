@@ -1,0 +1,3 @@
+pub fn Bool(value: float) -> bool {
+    return value != 0.0;
+}

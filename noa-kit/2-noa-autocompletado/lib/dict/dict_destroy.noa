@@ -1,0 +1,4 @@
+extern "C" fn noa_dict_destroy(dict: string);
+pub fn dict_destroy(dict: string) {
+    noa_dict_destroy(dict);
+}

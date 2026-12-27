@@ -1,0 +1,35 @@
+import Lib::dict::dict_new;
+import Lib::dict::dict_set;
+import Lib::dict::dict_get;
+import Lib::dict::dict_has;
+import Lib::dict::dict_remove;
+import Lib::dict::dict_size;
+import Lib::dict::dict_destroy;
+
+pub fn new() -> string {
+    return dict_new();
+}
+
+pub fn set(dict: string, key: string, value: string) {
+    dict_set(dict, key, value);
+}
+
+pub fn get(dict: string, key: string) -> string {
+    return dict_get(dict, key);
+}
+
+pub fn has(dict: string, key: string) -> bool {
+    return dict_has(dict, key);
+}
+
+pub fn remove(dict: string, key: string) {
+    dict_remove(dict, key);
+}
+
+pub fn size(dict: string) -> i64 {
+    return dict_size(dict);
+}
+
+pub fn destroy(dict: string) {
+    dict_destroy(dict);
+}

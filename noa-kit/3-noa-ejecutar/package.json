@@ -1,0 +1,126 @@
+{
+  "name": "noa-ejecutar",
+  "displayName": "Noa 3: Errores, compilar, ejecutar y depurar",
+  "description": "Errores en rojo y avisos en amarillo; revisar, compilar, ejecutar y depurar Noa.",
+  "version": "0.2.0",
+  "publisher": "noa-lang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "extensionDependencies": [
+    "noa-lang.noa-color"
+  ],
+  "activationEvents": [
+    "onLanguage:noa"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Sin confianza solo se muestran los avisos al escribir; no se ejecuta nada.",
+      "restrictedConfigurations": [
+        "noa.compilerPath",
+        "noa.programArgs"
+      ]
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "noa.check",
+        "title": "Noa: Revisar errores",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "noa.build",
+        "title": "Noa: Compilar",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "noa.run",
+        "title": "Noa: Ejecutar",
+        "icon": "$(play)"
+      },
+      {
+        "command": "noa.debug",
+        "title": "Noa: Depurar",
+        "icon": "$(debug-alt)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "noa.check",
+        "key": "f6",
+        "when": "editorTextFocus && editorLangId == noa"
+      },
+      {
+        "command": "noa.build",
+        "key": "f7",
+        "when": "editorTextFocus && editorLangId == noa"
+      },
+      {
+        "command": "noa.run",
+        "key": "ctrl+f5",
+        "when": "editorTextFocus && editorLangId == noa"
+      },
+      {
+        "command": "noa.debug",
+        "key": "f5",
+        "when": "editorTextFocus && editorLangId == noa"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "noa.run",
+          "when": "editorLangId == noa",
+          "group": "navigation"
+        },
+        {
+          "command": "noa.debug",
+          "when": "editorLangId == noa",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "noa.check",
+          "when": "editorLangId == noa",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Noa ejecutar",
+      "properties": {
+        "noa.compilerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Ruta a noac. Vacío: target/ del proyecto o el del PATH."
+        },
+        "noa.checkOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Revisar con noac al abrir y guardar."
+        },
+        "noa.programArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Argumentos del programa al ejecutar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

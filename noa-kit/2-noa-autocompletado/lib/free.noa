@@ -1,0 +1,4 @@
+extern "C" fn noa_free(ptr: string);
+pub fn free(ptr: string) {
+    noa_free(ptr);
+}

@@ -1,0 +1,38 @@
+extern "C" fn malloc(size: i64) -> string;
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+extern "C" fn noa_str_set(text: string, index: i64, value: i32);
+pub fn trim(text: string) -> string {
+    var total: i64 = strlen(text);
+    var mut start: i64 = 0;
+    while start < total {
+        var code: i64 = noa_str_byte(text, start) as i64;
+        var blank: bool = code == 32 or code == 9 or code == 10 or code == 13;
+        if not blank {
+            break;
+        }
+        start = start + 1;
+    }
+    var mut last: i64 = -1;
+    var mut i: i64 = 0;
+    while i < total {
+        var tail: i64 = noa_str_byte(text, i) as i64;
+        var blank_end: bool = tail == 32 or tail == 9 or tail == 10 or tail == 13;
+        if not blank_end {
+            last = i;
+        }
+        i = i + 1;
+    }
+    var mut size: i64 = last - start + 1;
+    if size < 0 {
+        size = 0;
+    }
+    var out: string = malloc(size + 1);
+    var mut at: i64 = 0;
+    while at < size {
+        noa_str_set(out, at, noa_str_byte(text, start + at));
+        at = at + 1;
+    }
+    noa_str_set(out, size, 0);
+    return out;
+}

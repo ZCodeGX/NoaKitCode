@@ -1,0 +1,4 @@
+extern "C" fn noa_list_get(borrow list: string, index: i64) -> string;
+pub fn list_get(borrow list: string, index: i64) -> string {
+    return noa_list_get(list, index);
+}

@@ -1,0 +1,4 @@
+extern "C" fn strlen(text: string) -> i64;
+pub fn len(text: string) -> i64 {
+    return strlen(text);
+}

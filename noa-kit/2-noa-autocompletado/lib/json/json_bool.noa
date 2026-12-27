@@ -1,0 +1,4 @@
+extern "C" fn noa_json_bool(node: string) -> i64;
+pub fn json_bool(node: string) -> bool {
+    return noa_json_bool(node) != 0;
+}

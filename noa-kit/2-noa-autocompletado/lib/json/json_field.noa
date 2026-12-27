@@ -1,0 +1,4 @@
+extern "C" fn noa_json_field(node: string, key: string) -> string;
+pub fn json_field(node: string, key: string) -> string {
+    return noa_json_field(node, key);
+}

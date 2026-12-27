@@ -1,0 +1,4 @@
+extern "C" fn noa_dict_new() -> string;
+pub fn dict_new() -> string {
+    return noa_dict_new();
+}

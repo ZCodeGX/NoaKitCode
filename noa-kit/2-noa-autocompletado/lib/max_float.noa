@@ -1,0 +1,7 @@
+pub fn max(left: float, right: float) -> float {
+    if left > right {
+        return left;
+    } else {
+        return right;
+    }
+}

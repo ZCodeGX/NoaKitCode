@@ -1,0 +1,63 @@
+extern "C" fn malloc(size: i64) -> string;
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+extern "C" fn noa_str_set(text: string, index: i64, value: i32);
+pub fn replace(text: string, find: string, rep: string) -> string {
+    var total: i64 = strlen(text);
+    var find_size: i64 = strlen(find);
+    var rep_size: i64 = strlen(rep);
+    if find_size == 0 {
+        var copy: string = malloc(total + 1);
+        var mut at: i64 = 0;
+        while at < total {
+            noa_str_set(copy, at, noa_str_byte(text, at));
+            at = at + 1;
+        }
+        noa_str_set(copy, total, 0);
+        return copy;
+    }
+    var out: string = malloc(total * (rep_size + 1) + 1);
+    var mut i: i64 = 0;
+    var mut read_at: i64 = 0;
+    var mut write_at: i64 = 0;
+    var mut skip: i64 = 0;
+    while i < total {
+        i = i + 1;
+        if skip > 0 {
+            skip = skip - 1;
+            read_at = read_at + 1;
+        } else {
+            var mut matched: bool = false;
+            if read_at <= total - find_size {
+                var mut same: bool = true;
+                var mut k: i64 = 0;
+                while k < find_size {
+                    var x: i64 = noa_str_byte(text, read_at + k) as i64;
+                    var y: i64 = noa_str_byte(find, k) as i64;
+                    if x != y {
+                        same = false;
+                        break;
+                    }
+                    k = k + 1;
+                }
+                matched = same;
+            }
+            if matched {
+                var mut m: i64 = 0;
+                while m < rep_size {
+                    noa_str_set(out, write_at, noa_str_byte(rep, m));
+                    write_at = write_at + 1;
+                    m = m + 1;
+                }
+                skip = find_size - 1;
+                read_at = read_at + 1;
+            } else {
+                noa_str_set(out, write_at, noa_str_byte(text, read_at));
+                write_at = write_at + 1;
+                read_at = read_at + 1;
+            }
+        }
+    }
+    noa_str_set(out, write_at, 0);
+    return out;
+}

@@ -1,0 +1,7 @@
+pub fn Int(value: bool) -> i64 {
+    if value {
+        return 1;
+    } else {
+        return 0;
+    }
+}

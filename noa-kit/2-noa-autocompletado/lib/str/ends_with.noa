@@ -1,0 +1,20 @@
+extern "C" fn strlen(text: string) -> i64;
+extern "C" fn noa_str_byte(text: string, index: i64) -> i32;
+pub fn ends_with(text: string, suffix: string) -> bool {
+    var total: i64 = strlen(text);
+    var size: i64 = strlen(suffix);
+    if size > total {
+        return false;
+    }
+    var offset: i64 = total - size;
+    var mut i: i64 = 0;
+    while i < size {
+        var here: i64 = noa_str_byte(text, offset + i) as i64;
+        var there: i64 = noa_str_byte(suffix, i) as i64;
+        if here != there {
+            return false;
+        }
+        i = i + 1;
+    }
+    return true;
+}

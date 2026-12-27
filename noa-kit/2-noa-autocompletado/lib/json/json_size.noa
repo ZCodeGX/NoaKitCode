@@ -1,0 +1,4 @@
+extern "C" fn noa_json_size(node: string) -> i64;
+pub fn json_size(node: string) -> i64 {
+    return noa_json_size(node);
+}

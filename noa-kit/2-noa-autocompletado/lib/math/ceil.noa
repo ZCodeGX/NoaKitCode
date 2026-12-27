@@ -1,0 +1,4 @@
+extern "C" fn noa_math_ceil(x: float) -> float;
+pub fn ceil(x: float) -> float {
+    return noa_math_ceil(x);
+}

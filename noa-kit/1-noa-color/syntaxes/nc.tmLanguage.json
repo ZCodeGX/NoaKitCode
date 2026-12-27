@@ -1,0 +1,124 @@
+{
+  "name": "Noa Core",
+  "scopeName": "source.nc",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#func"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#call"
+    },
+    {
+      "include": "#ops"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#registers"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric",
+      "match": "\\b\\d+(\\.\\d+)?"
+    },
+    "string": {
+      "name": "string.quoted.double",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "func": {
+      "name": "meta.function",
+      "match": "(?<![\\w.])(\\.?func)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function"
+        },
+        "2": {
+          "name": "entity.name.function"
+        }
+      }
+    },
+    "directive": {
+      "name": "keyword.control.directive",
+      "match": "(?<![\\w.])\\.(param|return|end|func)\\b|\\b(local|extern|end)\\b"
+    },
+    "call": {
+      "name": "meta.call",
+      "match": "\\b(call|CALL)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control"
+        },
+        "2": {
+          "name": "entity.name.function.call"
+        }
+      }
+    },
+    "ops": {
+      "name": "keyword.control",
+      "match": "\\b(call|CALL|branch|jump|return|ret|if_then|if_else|if_end|while_cond|while_end|ADD|SUB|MUL|LOAD_IMM|STORE|LOAD|CMP_EQ|CMP_NE|CMP_LT|CMP_LE|CMP_GT|CMP_GE|ASSERT)\\b"
+    },
+    "types": {
+      "name": "support.type.primitive",
+      "match": "\\b(bool|float|i32|i64|int|string|u32|u64|void)\\b"
+    },
+    "constants": {
+      "name": "constant.language",
+      "match": "\\b(true|false)\\b"
+    },
+    "registers": {
+      "name": "variable.language.register",
+      "match": "\\br\\d+\\b"
+    },
+    "variable": {
+      "name": "variable.other",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*:)"
+    },
+    "operators": {
+      "name": "keyword.operator",
+      "match": "==|!=|<=|>=|->|=>|@|[-+*/%<>=!]"
+    }
+  }
+}

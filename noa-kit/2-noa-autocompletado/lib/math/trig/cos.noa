@@ -1,0 +1,4 @@
+extern "C" fn noa_math_cos(x: float) -> float;
+pub fn cos(x: float) -> float {
+    return noa_math_cos(x);
+}

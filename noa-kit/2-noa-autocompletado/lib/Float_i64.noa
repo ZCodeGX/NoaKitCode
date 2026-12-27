@@ -1,0 +1,3 @@
+pub fn Float(value: i64) -> float {
+    return value as float;
+}

@@ -1,0 +1,3 @@
+import Lib::math::trig::sin;
+import Lib::math::trig::cos;
+import Lib::math::trig::tan;

@@ -1,0 +1,58 @@
+{
+  "name": "noa-autocompletado",
+  "displayName": "Noa 2: Autocompletado",
+  "description": "Sugerencias, auto-import, firmas, ayuda al pasar el ratón y atajos para Noa.",
+  "version": "0.2.0",
+  "publisher": "noa-lang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "extensionDependencies": [
+    "noa-lang.noa-color"
+  ],
+  "activationEvents": [
+    "onLanguage:noa"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "noa",
+        "path": "./snippets/noa.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "noa.organizeImports",
+        "title": "Noa: Añadir imports que faltan y quitar repetidos"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "noa.organizeImports",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
+        "when": "editorTextFocus && editorLangId == noa"
+      }
+    ],
+    "configuration": {
+      "title": "Noa autocompletado",
+      "properties": {
+        "noa.libPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Carpeta lib/ de Noa. Vacío: la del proyecto abierto o la copia incluida."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

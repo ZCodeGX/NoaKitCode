@@ -1,0 +1,3 @@
+pub fn Int(value: float) -> i64 {
+    return value as i64;
+}

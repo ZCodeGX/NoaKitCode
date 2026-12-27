@@ -1,0 +1,4 @@
+extern "C" fn noa_json_free(node: string);
+pub fn json_free(node: string) {
+    noa_json_free(node);
+}

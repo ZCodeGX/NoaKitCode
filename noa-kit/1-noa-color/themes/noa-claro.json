@@ -1,0 +1,127 @@
+{
+  "name": "Noa Claro",
+  "type": "light",
+  "colors": {
+    "editor.background": "#fbfbfd",
+    "editor.foreground": "#24272f",
+    "editorError.foreground": "#c81e32",
+    "editorWarning.foreground": "#a86f00"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "settings": {
+        "foreground": "#6a7180",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": "string",
+      "settings": {
+        "foreground": "#357a38"
+      }
+    },
+    {
+      "scope": "constant.character.escape",
+      "settings": {
+        "foreground": "#a9480a"
+      }
+    },
+    {
+      "scope": "punctuation.section.interpolation",
+      "settings": {
+        "foreground": "#7b30b5",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "meta.interpolation, source.noa.embedded",
+      "settings": {
+        "foreground": "#24272f"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "constant.language"
+      ],
+      "settings": {
+        "foreground": "#a9480a"
+      }
+    },
+    {
+      "scope": "keyword.control",
+      "settings": {
+        "foreground": "#7b30b5",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "keyword.operator",
+      "settings": {
+        "foreground": "#0b6e86"
+      }
+    },
+    {
+      "scope": "storage.type",
+      "settings": {
+        "foreground": "#1f54c4",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "storage.modifier",
+      "settings": {
+        "foreground": "#a82f5a",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "support.type",
+        "entity.name.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#05718a"
+      }
+    },
+    {
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#80600a"
+      }
+    },
+    {
+      "scope": "entity.name.namespace",
+      "settings": {
+        "foreground": "#10735f"
+      }
+    },
+    {
+      "scope": "variable",
+      "settings": {
+        "foreground": "#24272f"
+      }
+    },
+    {
+      "scope": "variable.other.enummember",
+      "settings": {
+        "foreground": "#a9480a"
+      }
+    },
+    {
+      "scope": "variable.language.register",
+      "settings": {
+        "foreground": "#a82f5a"
+      }
+    },
+    {
+      "scope": "invalid",
+      "settings": {
+        "foreground": "#c81e32",
+        "fontStyle": "underline"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+extern "C" fn noa_list_size(borrow list: string) -> i64;
+pub fn list_size(borrow list: string) -> i64 {
+    return noa_list_size(list);
+}

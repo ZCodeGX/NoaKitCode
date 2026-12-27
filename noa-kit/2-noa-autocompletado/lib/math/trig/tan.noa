@@ -1,0 +1,4 @@
+extern "C" fn noa_math_tan(x: float) -> float;
+pub fn tan(x: float) -> float {
+    return noa_math_tan(x);
+}
